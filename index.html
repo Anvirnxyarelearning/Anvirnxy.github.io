@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全炳坤 · 把人生过成一场田野调查</title>
+  <meta name="description" content="全炳坤（Anvirnxy）的个人网站：2005 年生于武汉，莫纳什大学心理学 27 届，播客《自我之间》主理人，B 站 Xareox / Anvirnxy，公众号 Xareox。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪐%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow" id="hero-eyebrow">🌍 Welcome to my world</span>
+          <h1 class="hero-title">
+            <span class="line"><span id="hero-greeting">你好，</span><span class="wave">👋</span></span>
+            <span class="line">我是 <span class="grad-text" id="hero-name">全炳坤</span></span>
+            <span class="line tagline-line"><span class="mark" id="hero-tagline">把人生过成一场田野调查</span></span>
+          </h1>
+          <div class="role-line">
+            <span>最近的身份是</span>
+            <span class="role-badge" id="role-text">心理学 27 届</span>
+          </div>
+          <p class="hero-sub">
+            2005 年春天生于武汉，在加拿大「坎村」读过高中，现在在莫纳什读心理学。金牛座 INTJ-A，慢热，但好奇心很重。
+            这里是我的线上自留地——<strong>先让你认识我一点点</strong>，剩下的，也许可以留给之后的对话。
+          </p>
+          <div class="hero-cta">
+            <a class="btn coral lg" href="projects.html">🚀 逛逛我的频道</a>
+            <a class="btn ghost lg" href="about.html">🧩 认识一下我</a>
+            <button class="btn mint lg" type="button" data-confetti>🎉 点我放彩带</button>
+          </div>
+          <div class="hero-meta">
+            <span><i class="live-dot"></i><span id="hero-status">正在录《自我之间》的新一期</span></span>
+            <span>📍 <span id="hero-location">中国 → 加拿大 → 澳大利亚</span></span>
+            <span>⌨️ 按 <b>Ctrl + K</b> 快速跳转</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="blob"></div>
+          <span class="card-tape" aria-hidden="true"></span>
+          <div class="avatar-card photo-card no-photos" data-carousel aria-label="我的照片轮播">
+            <span class="photo-fallback" id="hero-avatar">🪞</span>
+            <div class="photo-stage"></div>
+            <div class="photo-dots"></div>
+          </div>
+          <span class="sticker s1">✨</span>
+          <span class="sticker s2">open to chat</span>
+          <span class="sticker s3">抹茶续命中 🍵</span>
+          <span class="sticker s4">🧱</span>
+          <span class="sticker s5">📷</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 跑马灯 -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee">
+        <div class="track">
+          <span>心理学在读 ✦ 人类田野调查 ✦ 金牛座 INTJ-A ✦ 摄影与 Vlog ✦ 摩旅与 solotrip ✦ 抹茶与拉面 ✦ 播客《自我之间》</span>
+          <span>心理学在读 ✦ 人类田野调查 ✦ 金牛座 INTJ-A ✦ 摄影与 Vlog ✦ 摩旅与 solotrip ✦ 抹茶与拉面 ✦ 播客《自我之间》</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 数据条 -->
+    <section class="section" style="padding-top: 28px;">
+      <div class="container">
+        <div class="stats-strip" id="home-stats"></div>
+      </div>
+    </section>
+
+    <!-- 三个关键词 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">🧩 关于我的三个关键词</span>
+          <h2>如果用三样东西介绍我</h2>
+          <p>不太会写正经的自我介绍，所以先给你三个关键词。</p>
+        </div>
+        <div class="kw-grid" id="home-keywords"></div>
+      </div>
+    </section>
+
+    <!-- 播客 -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container" id="home-podcast"></div>
+    </section>
+
+    <!-- 兴趣菜单 -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-head row reveal">
+          <div>
+            <span class="eyebrow">🎨 兴趣菜单</span>
+            <h2>工作之外，认真生活</h2>
+            <p>摄影、Vlog、游戏、旅行、抹茶、积木……每个爱好都有自己的一个小房间。</p>
+          </div>
+          <a class="btn ghost" href="hobbies.html">打开完整菜单 →</a>
+        </div>
+        <div class="hobby-menu" id="home-hobbies"></div>
+      </div>
+    </section>
+
+    <!-- 精选项目 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head row reveal">
+          <div>
+            <span class="eyebrow">🚀 我的频道</span>
+            <h2>在这些地方，可以找到我</h2>
+            <p>播客、公众号和 B 站，点开任意一张卡片可以看详情和入口。</p>
+          </div>
+          <a class="btn ghost" href="projects.html">全部作品 →</a>
+        </div>
+        <div class="projects-grid" id="home-projects"></div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee alt">
+        <div class="track">
+          <span>慢慢来 ✦ 比较快 ✦ 完成比完美重要 ✦ 好玩也是一种正经 ✦ 保持好奇 ✦ 多喝热水</span>
+          <span>慢慢来 ✦ 比较快 ✦ 完成比完美重要 ✦ 好玩也是一种正经 ✦ 保持好奇 ✦ 多喝热水</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 现在在忙 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">📡 最近的状态</span>
+          <h2>此时此刻，我在……</h2>
+        </div>
+        <div class="now-grid" id="home-now"></div>
+      </div>
+    </section>
+
+    <!-- 手记 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head row reveal">
+          <div>
+            <span class="eyebrow">✍️ 最近的手记</span>
+            <h2>想到什么就写点什么</h2>
+            <p>关于设计、项目、生活，和一些没头没尾的灵感。</p>
+          </div>
+          <a class="btn ghost" href="notes.html">全部手记 →</a>
+        </div>
+        <div class="notes-grid" id="home-notes"></div>
+      </div>
+    </section>
+
+    <!-- 行动号召 -->
+    <section class="section">
+      <div class="container">
+        <div class="card cta-band reveal">
+          <span class="eyebrow">🎈 别急着走</span>
+          <h2>要不要来游乐场玩一局，或者跟我打个招呼？</h2>
+          <p>这里有一个 30 秒的敲 Bug 小游戏、一张「今日签」，还有一个可以留言的小本子。</p>
+          <div class="cta-actions">
+            <a class="btn lg" href="playground.html" style="--btn-bg: var(--yellow)">🎮 去游乐场</a>
+            <a class="btn ghost lg" href="contact.html">📮 给我留言</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

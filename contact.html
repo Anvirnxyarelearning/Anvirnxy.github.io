@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>联系 · 全炳坤</title>
+  <meta name="description" content="联系全炳坤：微信 Anvirnxy、邮箱、公众号 Xareox、B 站 Xareox / Anvirnxy、播客《自我之间》，以及留言本。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪐%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">📮 Contact</span>
+        <h1>来打个<span class="mark pink">招呼</span>吧</h1>
+        <p class="lead">不管是聊播客、聊心理学、聊合作，还是单纯想说一句「网站挺好玩」，我都很欢迎。加微信最直接，点卡片就能复制我的微信号；其他频道没有直达链接的，点一下也会复制名称。</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 20px;">
+      <div class="container contact-grid">
+        <!-- 左：联系方式 -->
+        <div>
+          <div class="contact-links reveal" id="contact-links"></div>
+
+          <div class="card reveal" data-delay="100" style="margin-top: 20px; background: var(--yellow); color: #1b1b2f;" id="contact-copy-card"></div>
+          <div class="card reveal" data-delay="140" style="margin-top: 20px;" id="wechat-qr-card"></div>
+        </div>
+
+        <!-- 右：留言本 -->
+        <div class="card reveal" data-delay="80">
+          <span class="eyebrow">🛋️ 留言本</span>
+          <h2 style="font-size: clamp(1.4rem, 3vw, 1.9rem);">留下一点痕迹</h2>
+          <p style="color: var(--muted); font-size: .93rem;">留言会保存在你自己的浏览器里（本地存储），刷新也还在，放心写。</p>
+
+          <form id="guestbook-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="gb-name">怎么称呼你？</label>
+              <input id="gb-name" name="name" type="text" maxlength="24" placeholder="比如：路过的猫" autocomplete="nickname">
+            </div>
+            <div class="field">
+              <label for="gb-text">想说的话 <span class="muted" style="font-weight:500">（必填）</span></label>
+              <textarea id="gb-text" name="text" maxlength="300" placeholder="随便说点什么吧，友善第一 ✨" required></textarea>
+            </div>
+            <div>
+              <button class="btn coral" type="submit">📨 发布留言</button>
+            </div>
+          </form>
+
+          <h3 style="margin: 26px 0 4px; font-size: 1.05rem;">大家的留言</h3>
+          <div class="guestbook-list" id="guestbook-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

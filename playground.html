@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>游乐场 · 全炳坤</title>
+  <meta name="description" content="全炳坤的线上游乐场：敲掉 Bug、记忆翻牌、反应力测试、随机决定器、涂鸦画板、今日签、深呼吸，还有彩带。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪐%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="playground">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">🎮 Playground</span>
+        <h1>欢迎来到<span class="mark mint">游乐场</span></h1>
+        <p class="lead">正经事做累了？来这里敲敲 Bug、翻翻记忆牌、测测反应力，或者随手涂个鸦、抽一张今日签。</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 20px;">
+      <div class="container play-grid">
+        <!-- 游戏 -->
+        <div class="card game-card reveal">
+          <span class="eyebrow">🐛 敲掉 Bug</span>
+          <h2 style="font-size: clamp(1.4rem, 3vw, 1.9rem);">30 秒手速挑战</h2>
+          <p style="color: var(--muted); font-size: .93rem; margin-bottom: 18px;">小虫子会随机从地洞里冒出来，看到就点它。敲得越多越好，最高分会记在这台设备上。</p>
+
+          <div class="game-hud">
+            <span class="hud-pill">得分 <b id="game-score">0</b></span>
+            <span class="hud-pill">剩余 <b id="game-time">30</b>s</span>
+            <span class="hud-pill">最高 <b id="game-best">0</b></span>
+          </div>
+
+          <div class="game-board" id="game-board" aria-label="打虫子游戏棋盘"></div>
+
+          <button class="btn coral lg" id="game-start" type="button">▶ 开始挑战</button>
+          <p class="game-hint" id="game-msg" aria-live="polite">准备好就点「开始挑战」，小虫子马上出没！</p>
+        </div>
+
+        <!-- 右侧：今日签 + 呼吸 -->
+        <div>
+          <div class="card fortune-card reveal" data-delay="80">
+            <span class="eyebrow">🔮 今日签</span>
+            <span class="fort-emoji" id="fortune-emoji">🍀</span>
+            <span class="fort-tag" id="fortune-tag">今日好运</span>
+            <div class="fort-text" id="fortune-text">点下面的按钮，抽一张今天的随机提示。</div>
+            <button class="btn lilac" id="fortune-btn" type="button">✨ 抽一张今日签</button>
+          </div>
+
+          <div class="card breathe-card reveal" data-delay="160">
+            <span class="eyebrow">🫧 深呼吸</span>
+            <h3 style="font-size: 1.15rem; margin-bottom: 2px;">跟着圆圈，慢一点</h3>
+            <div class="breathe-circle exhale" id="breathe-circle">吸气 · 呼气</div>
+            <p id="breathe-label" style="font-weight: 600; margin-bottom: 14px;">准备好了就点开始</p>
+            <button class="btn mint" id="breathe-btn" type="button">🫧 开始深呼吸</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 更多小玩具 -->
+    <section class="section" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">🧸 更多小玩具</span>
+          <h2>再玩几个再走</h2>
+          <p>都是不用联网、点开就能玩的纯前端小东西。</p>
+        </div>
+
+        <div class="play-more-grid">
+          <!-- 记忆翻牌 -->
+          <div class="card toy-card reveal">
+            <span class="eyebrow">🧠 记忆翻牌</span>
+            <h3 style="font-size: 1.2rem;">找出 8 对一样的图案</h3>
+            <div class="game-hud">
+              <span class="hud-pill">步数 <b id="mem-moves">0</b></span>
+              <span class="hud-pill">已配对 <b id="mem-pairs">0</b>/8</span>
+            </div>
+            <div class="memory-board" id="memory-board" aria-label="记忆翻牌棋盘"></div>
+            <button class="btn lilac sm" type="button" id="mem-reset">🔄 重新开始</button>
+            <p class="game-hint" id="mem-msg" aria-live="polite">点一张卡片翻开它，再找另一张。</p>
+          </div>
+
+          <!-- 反应力测试 -->
+          <div class="card toy-card reveal" data-delay="60">
+            <span class="eyebrow">⚡ 反应力测试</span>
+            <h3 style="font-size: 1.2rem;">变绿的一瞬间，快点它</h3>
+            <div class="game-hud">
+              <span class="hud-pill">最佳 <b id="reaction-best">—</b></span>
+              <span class="hud-pill">本次 <b id="reaction-now">—</b></span>
+            </div>
+            <button class="reaction-pad" type="button" id="reaction-pad" aria-live="polite">
+              <span id="reaction-text">点我准备</span>
+            </button>
+            <p class="game-hint" id="reaction-msg" aria-live="polite">屏幕变绿立刻点击——别抢跑。</p>
+          </div>
+
+          <!-- 涂鸦画板 -->
+          <div class="card toy-card toy-wide reveal" data-delay="120">
+            <span class="eyebrow">🎨 涂鸦画板</span>
+            <h3 style="font-size: 1.2rem;">随便画点什么</h3>
+            <div class="draw-toolbar">
+              <div class="draw-swatches" id="draw-swatches" aria-label="画笔颜色"></div>
+              <div class="draw-actions">
+                <button class="btn ghost sm" type="button" id="draw-clear">🗑️ 清空</button>
+                <button class="btn coral sm" type="button" id="draw-save">💾 保存图片</button>
+              </div>
+            </div>
+            <div class="draw-canvas-wrap"><canvas id="draw-canvas" width="800" height="420" aria-label="涂鸦画板"></canvas></div>
+            <p class="game-hint">鼠标 / 手指按住拖动就能画。</p>
+          </div>
+
+          <!-- 随机决定器 -->
+          <div class="card toy-card toy-wide reveal" data-delay="180">
+            <span class="eyebrow">🎲 随机决定器</span>
+            <div class="decider-row">
+              <div class="decider-box" aria-live="polite">
+                <span class="decider-emoji" id="decider-emoji">🎲</span>
+                <span class="decider-text" id="decider-text">不知道干什么？交给我来替你决定。</span>
+              </div>
+              <button class="btn mint" type="button" id="decider-btn">🎲 帮我决定</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="card cta-band reveal" style="background: var(--pink); color: #1b1b2f;">
+          <span class="eyebrow">🎉 隐藏彩蛋</span>
+          <h2>试试连点左上角的 Logo 五下</h2>
+          <p>或者按 <b>Ctrl + K</b> 打开快捷面板，里面还藏了几个小动作。</p>
+          <div class="cta-actions">
+            <button class="btn lg" type="button" data-confetti>🎊 先来一串彩带</button>
+            <a class="btn ghost lg" href="contact.html">📮 去留言本</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/playground.js"></script>
+</body>
+</html>
