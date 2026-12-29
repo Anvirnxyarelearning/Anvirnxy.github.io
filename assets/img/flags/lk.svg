@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" role="img" aria-label="斯里兰卡">
+  <rect width="60" height="40" fill="#ffb700"/>
+  <rect x="7" y="6" width="20" height="28" fill="#8d2029"/>
+  <circle cx="17" cy="20" r="5" fill="#ffb700"/>
+  <rect x="30" y="6" width="10" height="28" fill="#00534e"/>
+  <rect x="42" y="6" width="11" height="28" fill="#eb7400"/>
+</svg>

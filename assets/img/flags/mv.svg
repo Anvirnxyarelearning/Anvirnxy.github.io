@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" role="img" aria-label="马尔代夫">
+  <rect width="60" height="40" fill="#d21034"/>
+  <rect x="9" y="10" width="42" height="20" rx="4" fill="#007e3a"/>
+  <circle cx="29" cy="20" r="6.5" fill="#ffffff"/>
+  <circle cx="31.6" cy="20" r="5.4" fill="#007e3a"/>
+</svg>

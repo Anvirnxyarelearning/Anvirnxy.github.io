@@ -1,0 +1,271 @@
+/* =========================================================
+   旅行独立页 · 世界足迹手账（hobbies/travel.html）
+   ========================================================= */
+
+.tv-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 30px 0 4px; flex-wrap: wrap; }
+
+/* ---------- Hero ---------- */
+.tv-hero { padding: 22px 0 10px; }
+.tv-hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 40px; align-items: center; }
+.tv-hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.08; margin-bottom: 16px; }
+.tv-lead { color: var(--muted); font-size: 1.06rem; max-width: 560px; margin-bottom: 24px; }
+.tv-hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.tv-polaroid {
+  position: relative; background: #fff; border: var(--border); border-radius: 22px;
+  padding: 14px 14px 58px; box-shadow: var(--hard-lg); transform: rotate(2.4deg);
+  max-width: 420px; width: 100%; margin-left: auto;
+  transition: transform .35s var(--ease-bounce);
+}
+.tv-polaroid:hover { transform: rotate(0deg) translateY(-4px); }
+.tv-polaroid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 2px solid var(--line); }
+.tv-polaroid .card-tape { top: -14px; left: 50%; width: 110px; height: 26px; }
+.tv-polaroid-cap {
+  position: absolute; left: 0; right: 0; bottom: 16px; text-align: center;
+  font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; color: #1b1b2f;
+}
+.tv-stamp {
+  position: absolute; right: -16px; bottom: 22px; width: 88px; height: 88px; border-radius: 50%;
+  border: 3px solid #d94b3d; color: #d94b3d; display: grid; place-items: center; text-align: center;
+  font-family: var(--font-display); font-weight: 700; font-size: .74rem; line-height: 1.25;
+  transform: rotate(-12deg); background: rgba(255, 246, 233, .9);
+  box-shadow: 0 0 0 3px rgba(217, 75, 61, .14);
+}
+.tv-stamp b { display: block; font-size: 1.65rem; line-height: 1; }
+
+.tv-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--card); border: var(--border); border-radius: 24px; box-shadow: var(--hard);
+  margin-top: 36px; overflow: hidden;
+}
+.tv-stat { display: flex; align-items: center; gap: 8px; padding: 20px 22px; border-right: 2px dashed var(--line); }
+.tv-stat:last-child { border-right: 0; }
+.tv-stat .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--coral); line-height: 1; }
+.tv-stat .unit { font-family: var(--font-display); font-weight: 600; color: var(--coral); margin-right: 6px; }
+.tv-stat .txt strong { display: block; font-size: .94rem; }
+.tv-stat .txt span { display: block; font-size: .78rem; color: var(--muted); line-height: 1.4; }
+
+/* ---------- 页内导航 ---------- */
+.tv-subnav { position: sticky; top: 86px; z-index: 120; margin-top: 26px; pointer-events: none; }
+.tv-subnav .container { display: flex; }
+.tv-subnav-inner {
+  pointer-events: auto; display: flex; gap: 4px; padding: 6px; width: fit-content; max-width: 100%;
+  background: rgba(255, 246, 233, .9); backdrop-filter: blur(10px);
+  border: var(--border); border-radius: 999px; box-shadow: 3px 3px 0 var(--shadow);
+  overflow-x: auto;
+}
+.tv-subnav a {
+  padding: 7px 16px; border-radius: 999px; font-weight: 600; font-size: .9rem; white-space: nowrap;
+  transition: background .2s ease, color .2s ease;
+}
+.tv-subnav a:hover { background: var(--yellow); color: #1b1b2f; }
+
+/* ---------- 地图 ---------- */
+.tv-map-section { padding-top: 44px; }
+.tv-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 20px; align-items: start; }
+.tv-map-card {
+  background: var(--card); border: var(--border); border-radius: 26px; box-shadow: var(--hard);
+  overflow: hidden;
+}
+.tv-map-toolbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 14px 18px; border-bottom: 2px dashed var(--line);
+}
+.tv-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.tv-filter-btn {
+  padding: 6px 14px; border: 2px solid var(--line); border-radius: 999px; background: var(--bg);
+  font-family: var(--font-display); font-weight: 600; font-size: .84rem; color: var(--ink);
+  transition: background .18s ease, color .18s ease, transform .18s var(--ease-bounce);
+}
+.tv-filter-btn:hover { transform: translateY(-2px); background: var(--yellow); color: #1b1b2f; }
+.tv-filter-btn.active { background: var(--ink); color: var(--bg); transform: none; }
+.tv-legend { display: flex; gap: 14px; font-size: .8rem; color: var(--muted); font-weight: 600; align-items: center; }
+.tv-legend .lg {
+  display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid var(--line); vertical-align: -1px; margin-right: 5px;
+}
+.tv-legend .lg.visited { background: var(--coral); }
+.tv-legend .lg.wish { background: var(--lilac); }
+
+.tv-map-wrap {
+  position: relative; padding: 8px 10px 12px;
+  background: radial-gradient(circle at 50% 42%, #fffdf8 0%, #fff6e9 72%);
+}
+#tv-map-svg { width: 100%; height: auto; display: block; touch-action: pan-y; cursor: grab; user-select: none; }
+#tv-map-svg.dragging { cursor: grabbing; }
+/* 底图陆地 */
+.tv-land {
+  fill: #f0e5d2; stroke: rgba(27, 27, 47, .32); stroke-width: 1; stroke-linejoin: round;
+  transition: opacity .25s ease;
+}
+/* 到访国家 / 愿望地 填色 */
+.tv-shape {
+  stroke: #1b1b2f; stroke-width: 1.3; stroke-linejoin: round; cursor: pointer;
+  transition: opacity .25s ease, filter .2s ease, stroke-width .2s ease;
+}
+.tv-shape.visited { fill: #ffbcae; }
+.tv-shape.wish { fill: #d6c8ff; stroke-dasharray: 5 3; }
+.tv-shape.other { fill: #f4ecdd; stroke: rgba(27, 27, 47, .55); stroke-width: 1; }
+.tv-shape.other:hover, .tv-shape.other:focus, .tv-shape.other.sel { fill: #ffe7a3; stroke-width: 2.2; }
+.tv-shape:hover, .tv-shape:focus, .tv-shape.sel { stroke-width: 2.6; filter: brightness(1.04) saturate(1.1); outline: none; }
+.tv-shape.other:hover, .tv-shape.other:focus, .tv-shape.other.sel { filter: none; stroke-width: 2.2; }
+.tv-shape.dim { opacity: .2; pointer-events: none; }
+
+.tv-marker { cursor: pointer; outline: none; transition: opacity .25s ease; }
+.tv-marker .halo {
+  fill: var(--coral); opacity: .2; transform-box: fill-box; transform-origin: center;
+  animation: tvPulse 2.8s ease-in-out infinite;
+}
+.tv-marker.wish .halo { fill: var(--lilac); opacity: .36; animation-delay: -1.2s; }
+.tv-marker .dot { stroke: #1b1b2f; stroke-width: 2; transition: transform .2s var(--ease-bounce); transform-box: fill-box; transform-origin: center; }
+.tv-marker.visited .dot { fill: var(--coral); }
+.tv-marker.wish .dot { fill: var(--lilac); stroke-dasharray: 4 3; }
+.tv-marker .code { font-family: var(--font-display); font-weight: 700; font-size: 6.4px; fill: #fff; text-anchor: middle; pointer-events: none; letter-spacing: .02em; }
+.tv-marker.wish .emoji { font-size: 11px; text-anchor: middle; pointer-events: none; }
+.tv-marker:hover .dot, .tv-marker:focus .dot, .tv-marker.sel .dot { transform: scale(1.28); }
+.tv-marker.sel .dot { stroke-width: 3; }
+.tv-marker.dim { opacity: .14; pointer-events: none; }
+.tv-route {
+  fill: none; stroke: var(--lilac); stroke-width: 2.6; stroke-linecap: round;
+  stroke-dasharray: 7 7; animation: tvDash 22s linear infinite; opacity: .9; pointer-events: none;
+  transition: opacity .25s ease;
+}
+.tv-route.dim { opacity: .12; }
+@keyframes tvDash { to { stroke-dashoffset: -280; } }
+@keyframes tvPulse {
+  0%, 100% { transform: scale(.8); opacity: .2; }
+  50% { transform: scale(1.3); opacity: .05; }
+}
+
+.tv-tooltip {
+  position: absolute; z-index: 6; pointer-events: none; left: 0; top: 0;
+  background: #1b1b2f; color: #fff6e9; padding: 5px 11px; border-radius: 10px;
+  font-size: .8rem; font-weight: 600; white-space: nowrap;
+  transform: translate(-50%, -145%); opacity: 0; transition: opacity .15s ease;
+}
+.tv-tooltip.show { opacity: 1; }
+.tv-tooltip b { color: var(--yellow); }
+
+.tv-zoom { position: absolute; right: 16px; bottom: 50px; display: flex; flex-direction: column; gap: 8px; z-index: 4; }
+.tv-zoom button {
+  width: 38px; height: 38px; border-radius: 12px; border: var(--border); background: var(--card);
+  box-shadow: 2px 2px 0 var(--shadow); font-size: 1.05rem; font-weight: 700; color: var(--ink);
+  display: grid; place-items: center; padding: 0; line-height: 1;
+  transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+}
+.tv-zoom button:hover { background: var(--yellow); color: #1b1b2f; }
+.tv-zoom button:active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--shadow); }
+.tv-map-hint {
+  position: absolute; left: 16px; bottom: 14px; z-index: 3;
+  font-size: .76rem; color: var(--muted); font-weight: 600;
+  background: rgba(255, 255, 255, .8); padding: 4px 11px; border-radius: 999px; border: 2px solid var(--line);
+}
+
+.tv-info { padding: 22px 20px; position: sticky; top: 152px; min-height: 240px; }
+.tv-info-empty { color: var(--muted); font-size: .9rem; text-align: center; padding: 36px 6px; line-height: 1.8; }
+.tv-info-badge {
+  width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+  border: var(--border); box-shadow: 3px 3px 0 var(--shadow);
+  background: var(--coral); color: #fff; margin-bottom: 14px;
+}
+.tv-info-badge.wish { background: var(--lilac); color: #1b1b2f; font-size: 1.6rem; }
+.tv-info-badge.other { background: #f0e5d2; color: #1b1b2f; font-size: 1.5rem; }
+.tv-info h3 { font-size: 1.32rem; margin-bottom: 2px; }
+.tv-info .en { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
+.tv-info-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+.tv-info-chips .tag { font-size: .78rem; padding: 3px 11px; box-shadow: 2px 2px 0 var(--shadow); }
+.tv-reason { background: var(--bg); border: 2px solid var(--line); border-radius: 14px; padding: 10px 13px; font-size: .9rem; margin: 10px 0 0; }
+.tv-place-chip {
+  display: inline-block; padding: 3px 11px; border: 2px solid var(--line); border-radius: 999px;
+  font-size: .8rem; font-weight: 600; background: var(--card); margin: 8px 6px 0 0;
+}
+
+/* ---------- 地图癖 ---------- */
+.tv-quote-card {
+  position: relative; overflow: hidden; border: var(--border); border-radius: 30px;
+  padding: 44px 42px; color: #1b1b2f; box-shadow: var(--hard-lg);
+  background:
+    radial-gradient(circle at 92% 12%, rgba(255, 255, 255, .55) 0 8%, transparent 9%),
+    linear-gradient(135deg, #fff1c9 0%, #ffe4ee 52%, #e6e0ff 100%);
+}
+.tv-quote-card::before {
+  content: "“"; position: absolute; left: 22px; top: -44px;
+  font-family: Georgia, "Times New Roman", serif; font-size: 13rem; line-height: 1;
+  color: rgba(27, 27, 47, .1); pointer-events: none;
+}
+.tv-quote-card::after {
+  content: ""; position: absolute; right: -46px; bottom: -46px; width: 180px; height: 180px;
+  border: 3px dashed rgba(27, 27, 47, .2); border-radius: 50%; pointer-events: none;
+}
+.tv-quote-card .eyebrow { background: #1b1b2f; color: #fff6e9; position: relative; z-index: 1; }
+.tv-quote-card h2 { position: relative; z-index: 1; font-size: clamp(1.5rem, 3.4vw, 2.3rem); margin-bottom: 14px; }
+.tv-quote-card p { position: relative; z-index: 1; max-width: 800px; color: rgba(27, 27, 47, .82); font-size: 1.02rem; margin-bottom: 10px; }
+.tv-quote-card .sign { position: relative; z-index: 1; font-family: var(--font-display); font-weight: 700; margin: 6px 0 0; }
+
+/* ---------- 愿望清单 ---------- */
+.tv-wish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.tv-wish-card {
+  display: flex; flex-direction: column; padding: 24px 22px 22px; position: relative; overflow: hidden;
+  background: var(--card); border: var(--border); border-radius: 24px; box-shadow: var(--hard);
+  transition: transform .22s var(--ease-bounce), box-shadow .22s ease;
+}
+.tv-wish-card:hover { transform: translate(-4px, -4px) rotate(-.5deg); box-shadow: var(--hard-lg); }
+.tv-wish-card .bar { width: 56px; height: 8px; border-radius: 999px; background: var(--lilac); border: 2px solid var(--line); margin-bottom: 12px; }
+.tv-wish-card .w-emoji { font-size: 2.5rem; line-height: 1.1; margin-bottom: 6px; }
+.tv-wish-card h3 { font-size: 1.3rem; margin-bottom: 2px; }
+.tv-wish-card .en { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.tv-wish-card .reason { color: var(--muted); font-size: .93rem; flex: 1; margin-bottom: 12px; }
+.tv-wish-card .places { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.tv-wish-card .places .tag { font-size: .78rem; padding: 3px 11px; box-shadow: none; background: var(--bg); }
+.tv-wish-card .btn { align-self: flex-start; }
+
+/* ---------- 国家清单 ---------- */
+.tv-country-groups { display: grid; gap: 16px; }
+.tv-group {
+  display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; align-items: start;
+  background: var(--card); border: var(--border); border-radius: 22px; box-shadow: 3px 3px 0 var(--shadow);
+  padding: 18px 20px;
+}
+.tv-group-title { font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; line-height: 1.3; }
+.tv-group-title small { display: block; color: var(--muted); font-weight: 600; font-size: .78rem; margin-top: 2px; }
+.tv-country-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.tv-country-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 6px;
+  border: 2px solid var(--line); border-radius: 999px; background: var(--bg);
+  font-family: var(--font-display); font-weight: 600; font-size: .88rem; color: var(--ink); cursor: pointer;
+  transition: transform .18s var(--ease-bounce), background .18s ease, box-shadow .18s ease;
+}
+.tv-country-pill:hover { background: var(--yellow); color: #1b1b2f; transform: translateY(-2px); box-shadow: 2px 2px 0 var(--shadow); }
+.tv-country-pill i.pill-flag {
+  font-style: normal; width: 26px; height: 26px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+  display: grid; place-items: center; border: 2px solid var(--line); background: #fff;
+}
+.tv-country-pill i.pill-flag img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 980px) {
+  .tv-hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .tv-polaroid { margin: 0 auto; max-width: 380px; }
+  .tv-stats { grid-template-columns: repeat(2, 1fr); }
+  .tv-stat:nth-child(2) { border-right: 0; }
+  .tv-stat:nth-child(-n+2) { border-bottom: 2px dashed var(--line); }
+  .tv-map-layout { grid-template-columns: 1fr; }
+  .tv-info { position: static; min-height: 0; }
+  .tv-wish-grid { grid-template-columns: 1fr; }
+  .tv-subnav { top: 74px; }
+  .tv-quote-card { padding: 32px 24px; }
+}
+@media (max-width: 640px) {
+  .tv-stats { grid-template-columns: 1fr 1fr; }
+  .tv-stat { padding: 14px 14px; }
+  .tv-stat .num { font-size: 1.6rem; }
+  .tv-stat .txt span { display: none; }
+  .tv-group { grid-template-columns: 1fr; gap: 10px; }
+  .tv-stamp { right: -6px; bottom: 18px; width: 76px; height: 76px; }
+  .tv-zoom { right: 10px; bottom: 44px; }
+  .tv-zoom button { width: 34px; height: 34px; }
+  .tv-map-hint { display: none; }
+  .tv-map-toolbar { padding: 12px 12px; }
+  .tv-subnav-inner { border-radius: 18px; }
+}

@@ -1,0 +1,207 @@
+/* =========================================================
+   爱好板块：兴趣菜单（hobbies.html）与独立爱好页
+   ========================================================= */
+
+/* ---------- 兴趣菜单（hub） ---------- */
+.hobbies-hero { padding: 58px 0 26px; }
+.hobbies-hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); margin-bottom: 14px; }
+.hobbies-hero .lead { max-width: 660px; font-size: 1.08rem; color: var(--muted); }
+
+.hobby-hub-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px;
+}
+.hobby-card {
+  display: flex; flex-direction: column; overflow: hidden; text-align: left;
+  background: var(--card); border: var(--border); border-radius: var(--radius);
+  box-shadow: var(--hard); transition: transform .22s var(--ease-bounce), box-shadow .22s ease;
+}
+.hobby-card:hover { transform: translate(-5px, -5px) rotate(-.6deg); box-shadow: var(--hard-lg); }
+.hobby-card-cover {
+  position: relative; height: 128px; display: grid; place-items: center;
+  background: var(--hobby-color, var(--yellow)); border-bottom: var(--border); overflow: hidden;
+}
+.hobby-card-cover::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(27, 27, 47, .16) 1.5px, transparent 1.5px); background-size: 15px 15px;
+}
+.hobby-card-cover .hc-emoji {
+  position: relative; font-size: 3.2rem; line-height: 1;
+  filter: drop-shadow(4px 5px 0 rgba(27, 27, 47, .35));
+  transition: transform .35s var(--ease-bounce);
+}
+.hobby-card:hover .hc-emoji { transform: scale(1.18) rotate(-8deg); }
+.hobby-card-cover .hc-en {
+  position: absolute; left: 12px; bottom: 8px; font-family: var(--font-display);
+  font-weight: 700; font-size: .68rem; letter-spacing: .12em; color: rgba(27, 27, 47, .65);
+}
+.hobby-card-cover .hc-no {
+  position: absolute; right: 12px; top: 8px; font-family: var(--font-display);
+  font-weight: 700; font-size: .78rem; background: #1b1b2f; color: #fff6e9;
+  padding: 2px 10px; border-radius: 999px;
+}
+.hobby-card-cover .hc-refined {
+  position: absolute; left: 10px; top: 8px; z-index: 1;
+  font-family: var(--font-display); font-weight: 700; font-size: .68rem;
+  background: #1b1b2f; color: #ffd23f; padding: 2px 9px; border-radius: 999px;
+  box-shadow: 1.5px 1.5px 0 rgba(27, 27, 47, .45);
+}
+.hobby-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.hobby-card-body h3 { font-size: 1.22rem; margin-bottom: 4px; }
+.hobby-card-body p { color: var(--muted); font-size: .9rem; flex: 1; margin-bottom: 12px; }
+.hobby-card-body .hc-go {
+  font-family: var(--font-display); font-weight: 600; font-size: .88rem; display: inline-flex; gap: 6px; align-items: center;
+}
+.hobby-card:hover .hc-go .arrow { transform: translateX(5px); }
+.hobby-card-body .arrow { display: inline-block; transition: transform .2s ease; }
+
+/* ---------- 精装小站（兴趣菜单顶部 4 张大卡） ---------- */
+.hobby-featured-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.hobby-feature-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--card); border: var(--border); border-radius: 26px;
+  box-shadow: var(--hard); transition: transform .22s var(--ease-bounce), box-shadow .22s ease;
+}
+.hobby-feature-card:hover { transform: translate(-5px, -5px) rotate(-.6deg); box-shadow: var(--hard-lg); }
+.hfc-cover {
+  position: relative; height: 150px; display: grid; place-items: center; overflow: hidden;
+  background: var(--hobby-color, var(--yellow)); border-bottom: var(--border);
+}
+.hfc-cover::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(27, 27, 47, .16) 1.5px, transparent 1.5px); background-size: 15px 15px;
+}
+.hfc-emoji {
+  position: relative; font-size: 3.6rem; line-height: 1;
+  filter: drop-shadow(4px 5px 0 rgba(27, 27, 47, .35));
+  transition: transform .35s var(--ease-bounce);
+}
+.hobby-feature-card:hover .hfc-emoji { transform: scale(1.18) rotate(-8deg); }
+.hfc-tag {
+  position: absolute; left: 10px; top: 10px; z-index: 1;
+  font-family: var(--font-display); font-weight: 700; font-size: .7rem;
+  background: #1b1b2f; color: #ffd23f; padding: 3px 10px; border-radius: 999px;
+  box-shadow: 1.5px 1.5px 0 rgba(27, 27, 47, .45);
+}
+.hfc-en {
+  position: absolute; left: 12px; bottom: 8px; font-family: var(--font-display);
+  font-weight: 700; font-size: .68rem; letter-spacing: .12em; color: rgba(27, 27, 47, .65);
+}
+.hfc-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.hfc-body h3 { font-size: 1.32rem; margin-bottom: 4px; }
+.hfc-body p { color: var(--muted); font-size: .9rem; flex: 1; margin-bottom: 12px; }
+.hfc-body .hc-go { font-family: var(--font-display); font-weight: 600; font-size: .9rem; display: inline-flex; gap: 6px; align-items: center; }
+.hobby-feature-card:hover .hc-go .arrow { transform: translateX(5px); }
+.hfc-body .arrow { display: inline-block; transition: transform .2s ease; }
+
+@media (max-width: 980px) {
+  .hobby-featured-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .hobby-featured-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hfc-cover { height: 104px; }
+  .hfc-emoji { font-size: 2.6rem; }
+  .hfc-tag { font-size: .6rem; padding: 2px 8px; }
+  .hfc-body { padding: 12px 12px 14px; }
+  .hfc-body h3 { font-size: 1.1rem; }
+  .hfc-body p { font-size: .82rem; }
+}
+
+/* ---------- 独立爱好页 ---------- */
+.hobby-topline {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 34px 0 6px; flex-wrap: wrap;
+}
+.hobby-count {
+  font-family: var(--font-display); font-weight: 600; font-size: .86rem;
+  background: var(--ink); color: var(--bg); padding: 4px 14px; border-radius: 999px;
+}
+[data-theme="dark"] .hobby-count { color: #12122a; }
+
+.hobby-hero {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  margin: 22px 0 30px; padding: 36px 38px; border: var(--border); border-radius: 32px;
+  background: var(--hobby-color, var(--yellow)); color: #1b1b2f;
+  box-shadow: var(--hard-lg); overflow: hidden;
+}
+.hobby-hero::after {
+  content: ""; position: absolute; right: -40px; top: -40px; width: 190px; height: 190px;
+  border: 3px dashed rgba(27, 27, 47, .22); border-radius: 50%; pointer-events: none;
+}
+.hobby-hero .eyebrow { background: #1b1b2f; color: #fff6e9; }
+.hobby-hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); margin: 0 0 8px; line-height: 1.05; }
+.hobby-tagline { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; margin: 0 0 16px; color: rgba(27, 27, 47, .82); }
+.hobby-hero .project-tags .tag { background: #fff6e9; color: #1b1b2f; border-color: #1b1b2f; box-shadow: 2px 2px 0 rgba(27, 27, 47, .6); }
+.hobby-hero-emoji {
+  position: relative; font-size: clamp(5rem, 13vw, 9rem); line-height: 1; flex-shrink: 0;
+  filter: drop-shadow(6px 7px 0 rgba(27, 27, 47, .35));
+  animation: floaty 4s ease-in-out infinite;
+}
+
+.hobby-section { margin-bottom: 34px; }
+.hobby-section > h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 16px; }
+
+.hobby-intro { padding: 28px 30px; }
+.hobby-intro p { color: var(--muted); font-size: 1rem; margin-bottom: 10px; }
+.hobby-intro p:first-child { color: var(--ink); font-size: 1.06rem; }
+.hobby-intro p:last-child { margin-bottom: 0; }
+
+.hobby-stats { display: flex; flex-wrap: wrap; gap: 14px; }
+.hobby-stat {
+  flex: 1; min-width: 160px; text-align: center; padding: 20px 16px;
+  background: var(--card); border: var(--border); border-radius: 20px; box-shadow: var(--hard-sm);
+}
+.hobby-stat .num { display: block; font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1.15; color: var(--coral); }
+.hobby-stat .lbl { font-size: .86rem; font-weight: 600; color: var(--muted); }
+
+.hobby-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.hobby-gallery a, .hobby-gallery figure {
+  margin: 0; position: relative; overflow: hidden; aspect-ratio: 16 / 10;
+  border: var(--border); border-radius: 18px; box-shadow: var(--hard-sm); background: var(--blue);
+  display: block;
+}
+.hobby-gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.hobby-gallery a:hover img, .hobby-gallery figure:hover img { transform: scale(1.06); }
+
+.hobby-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.hobby-list-item {
+  display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px;
+  background: var(--card); border: var(--border); border-radius: 18px; box-shadow: 3px 3px 0 var(--shadow);
+}
+.hobby-list-item .hli-emoji { font-size: 1.5rem; line-height: 1.2; flex-shrink: 0; }
+.hobby-list-item strong { display: block; font-family: var(--font-display); font-size: 1rem; }
+.hobby-list-item span { font-size: .86rem; color: var(--muted); }
+.hobby-list-item .tag { margin-left: auto; flex-shrink: 0; font-size: .72rem; padding: 2px 10px; box-shadow: none; }
+
+.hobby-empty {
+  text-align: center; padding: 34px 22px; border-style: dashed; color: var(--muted);
+  font-size: .95rem; box-shadow: none;
+}
+
+.hobby-nav { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 10px 0 30px; }
+.hobby-nav-link {
+  display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px;
+  background: var(--card); border: var(--border); border-radius: 999px;
+  box-shadow: var(--hard-sm); font-family: var(--font-display); font-weight: 600; font-size: .96rem;
+  transition: transform .18s var(--ease-bounce), box-shadow .18s ease;
+}
+.hobby-nav-link:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
+.hobby-nav-link.next { margin-left: auto; }
+
+@media (max-width: 860px) {
+  .hobby-hub-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .hobby-hero { padding: 26px 22px; }
+  .hobby-gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .hobby-hub-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hobby-card-cover { height: 96px; }
+  .hobby-card-cover .hc-emoji { font-size: 2.4rem; }
+  .hobby-card-body { padding: 12px 12px 14px; }
+  .hobby-card-body h3 { font-size: 1.05rem; }
+  .hobby-card-body p { font-size: .82rem; }
+  .hobby-hero { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
+  .hobby-hero-emoji { font-size: 4.6rem; align-self: flex-end; margin-top: -10px; }
+  .hobby-list { grid-template-columns: 1fr; }
+  .hobby-gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hobby-intro { padding: 20px; }
+}

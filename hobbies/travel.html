@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>旅行 · 世界足迹手账 · 全炳坤</title>
+  <meta name="description" content="全炳坤的旅行手账：去过 19 个国家，走过四个大洲。可交互的世界足迹地图、愿望清单，以及一个没事就打开地图看世界的小癖好。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🪐%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/hobby.css">
+  <link rel="stylesheet" href="../assets/css/travel.css">
+</head>
+<body data-page="hobby" data-hobby="travel" data-base="../">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <div class="container tv-topline">
+      <a class="btn ghost sm" href="../hobbies.html">← 返回兴趣菜单</a>
+      <span class="hobby-count">06 / 17 · 玩乐</span>
+    </div>
+
+    <!-- Hero -->
+    <section class="tv-hero">
+      <div class="container tv-hero-grid">
+        <div>
+          <span class="eyebrow">🧳 TRAVEL JOURNAL</span>
+          <h1>把地图上的远方，<br>走成<span class="mark">脚下的路</span></h1>
+          <p class="tv-lead" id="tv-lead"></p>
+          <div class="tv-hero-actions">
+            <a class="btn coral lg" href="#tv-map">🗺️ 查看我的足迹地图</a>
+            <button class="btn ghost lg" type="button" id="tv-random-hero">🎲 帮我选下一站</button>
+          </div>
+        </div>
+        <div class="tv-polaroid">
+          <span class="card-tape" aria-hidden="true"></span>
+          <img src="../assets/img/gallery/20261218-160054.jpg" alt="路上的照片">
+          <div class="tv-polaroid-cap">下一站，去哪里好呢？</div>
+          <div class="tv-stamp">已到访<br><b id="tv-stamp-num">19</b> 国</div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="tv-stats" id="tv-stats"></div>
+      </div>
+    </section>
+
+    <!-- 页内导航 -->
+    <nav class="tv-subnav" aria-label="旅行页内导航">
+      <div class="container">
+        <div class="tv-subnav-inner">
+          <a href="#tv-map">🗺️ 足迹地图</a>
+          <a href="#tv-quote">🧭 我的地图癖</a>
+          <a href="#tv-wishlist">⭐ 愿望清单</a>
+          <a href="#tv-countries">🌍 国家清单</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 地图 -->
+    <section class="section tv-map-section" id="tv-map">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">INTERACTIVE MAP</span>
+          <h2>世界 · 我的足迹地图</h2>
+          <p>珊瑚色圆点是我去过的国家，紫色的是还没去、但已经放在心上的下一站。悬停看名字，点击看详情；可以按大洲筛选，也可以放大、拖拽。</p>
+        </div>
+
+        <div class="tv-map-layout">
+          <div class="tv-map-card reveal">
+            <div class="tv-map-toolbar">
+              <div class="tv-filters" id="tv-filters" role="tablist" aria-label="地图筛选"></div>
+              <div class="tv-legend">
+                <span><i class="lg visited"></i>已到访</span>
+                <span><i class="lg wish"></i>愿望清单</span>
+              </div>
+            </div>
+            <div class="tv-map-wrap" id="tv-map-wrap">
+              <svg id="tv-map-svg" viewBox="0 0 1000 560" role="img" aria-label="世界足迹地图">
+                <g id="tv-map-view"></g>
+              </svg>
+              <div class="tv-tooltip" id="tv-tooltip" aria-hidden="true"></div>
+              <div class="tv-zoom">
+                <button type="button" data-zoom="in" aria-label="放大">＋</button>
+                <button type="button" data-zoom="reset" aria-label="复位">⟲</button>
+                <button type="button" data-zoom="out" aria-label="缩小">－</button>
+              </div>
+              <div class="tv-map-hint">滚轮 / 双指缩放 · 拖拽平移 · 点击圆点看详情</div>
+            </div>
+          </div>
+
+          <aside class="tv-info card reveal" id="tv-info" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 地图癖 -->
+    <section class="section" id="tv-quote" style="padding-top: 0;">
+      <div class="container">
+        <div class="tv-quote-card reveal" id="tv-quote-card"></div>
+      </div>
+    </section>
+
+    <!-- 愿望清单 -->
+    <section class="section" id="tv-wishlist">
+      <div class="container">
+        <div class="section-head row reveal">
+          <div>
+            <span class="eyebrow">⭐ WISHLIST</span>
+            <h2>下一站，想去的地方</h2>
+            <p>还没出发，但已经在地图上看了很多遍。</p>
+          </div>
+          <button class="btn lilac" type="button" id="tv-random">🎲 帮我抽一个下一站</button>
+        </div>
+        <div class="tv-wish-grid" id="tv-wish-grid"></div>
+      </div>
+    </section>
+
+    <!-- 国家清单 -->
+    <section class="section" id="tv-countries">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">🌍 COUNTRIES</span>
+          <h2>去过的国家</h2>
+          <p>按大洲分好了，点任意一个国家，可以在地图上找到它。</p>
+        </div>
+        <div class="tv-country-groups" id="tv-country-groups"></div>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="hobby-nav" id="tv-prevnext" aria-label="切换爱好"></nav>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/hobby.js"></script>
+  <script src="../assets/js/travel.js"></script>
+</body>
+</html>

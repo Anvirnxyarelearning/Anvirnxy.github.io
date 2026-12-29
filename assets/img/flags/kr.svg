@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" role="img" aria-label="韩国">
+  <rect width="60" height="40" fill="#ffffff"/>
+  <circle cx="30" cy="20" r="8.5" fill="#0047a0"/>
+  <path d="M21.5 20 A8.5 8.5 0 0 1 38.5 20 A4.25 4.25 0 0 1 30 20 A4.25 4.25 0 0 0 21.5 20 Z" fill="#cd2e3a"/>
+  <g stroke="#1b1b2f" stroke-width="1.6" stroke-linecap="round">
+    <path d="M12 11 l7 -5 M14 13 l7 -5 M16 15 l7 -5"/>
+    <path d="M41 29 l7 -5 M43 31 l7 -5 M45 33 l7 -5"/>
+    <path d="M44 12 l5 6 M41 14 l5 6 M38 16 l5 6"/>
+    <path d="M11 28 l5 6 M14 26 l5 6 M17 24 l5 6"/>
+  </g>
+</svg>

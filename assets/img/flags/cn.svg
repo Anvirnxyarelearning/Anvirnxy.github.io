@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" role="img" aria-label="中国">
+  <rect width="60" height="40" fill="#de2910"/>
+  <polygon points="10,5 11.9,10.4 17.6,10.4 13,13.8 14.7,19 10,15.7 5.3,19 7,13.8 2.4,10.4 8.1,10.4" fill="#ffde00"/>
+  <circle cx="20.5" cy="6" r="1.7" fill="#ffde00"/>
+  <circle cx="23.6" cy="10.8" r="1.7" fill="#ffde00"/>
+  <circle cx="23.6" cy="16.4" r="1.7" fill="#ffde00"/>
+  <circle cx="20.5" cy="21.2" r="1.7" fill="#ffde00"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" role="img" aria-label="马来西亚">
+  <rect width="60" height="40" fill="#ffffff"/>
+  <g fill="#cc0001">
+    <rect y="0" width="60" height="2.86"/><rect y="5.71" width="60" height="2.86"/><rect y="11.43" width="60" height="2.86"/>
+    <rect y="17.14" width="60" height="2.86"/><rect y="22.86" width="60" height="2.86"/><rect y="28.57" width="60" height="2.86"/>
+    <rect y="34.29" width="60" height="2.86"/>
+  </g>
+  <rect width="30" height="20" fill="#010066"/>
+  <circle cx="12" cy="10" r="6" fill="#ffcc00"/>
+  <circle cx="14.4" cy="10" r="5" fill="#010066"/>
+  <polygon points="19.5,5.5 20.6,8 23.3,8.3 21.3,10.1 21.9,12.8 19.5,11.3 17.1,12.8 17.7,10.1 15.7,8.3 18.4,8" fill="#ffcc00"/>
+</svg>
